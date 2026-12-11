@@ -1,3 +1,4 @@
+import { sitePath } from '@/lib/paths'
 import type { Metadata } from 'next'
 import { Download, ExternalLink } from 'lucide-react'
 import { PageIntro, SectionHead } from '@/components/editorial'
@@ -15,10 +16,10 @@ export default function DataPage() {
       <section aria-labelledby="downloads-title" className="download-grid">
         <div><h2 id="downloads-title">Download the snapshots</h2><p>Retrieved {manifest.retrieved}. These files contain the normalized values used in this edition.</p></div>
         <div className="download-links">
-          <a className="download-link" href="/data/solar-growth.csv" download><span>Solar growth <small>CSV</small></span><Download size={18} aria-hidden /></a>
-          <a className="download-link" href="/data/solar-costs.csv" download><span>Solar costs <small>CSV</small></span><Download size={18} aria-hidden /></a>
-          <a className="download-link" href="/data/india-state-solar.csv" download><span>India state capacity <small>CSV</small></span><Download size={18} aria-hidden /></a>
-          <a className="download-link" href="/data/manifest.json" download><span>Source manifest <small>JSON</small></span><Download size={18} aria-hidden /></a>
+          <a className="download-link" href={sitePath('/data/solar-growth.csv')} download><span>Solar growth <small>CSV</small></span><Download size={18} aria-hidden /></a>
+          <a className="download-link" href={sitePath('/data/solar-costs.csv')} download><span>Solar costs <small>CSV</small></span><Download size={18} aria-hidden /></a>
+          <a className="download-link" href={sitePath('/data/india-state-solar.csv')} download><span>India state capacity <small>CSV</small></span><Download size={18} aria-hidden /></a>
+          <a className="download-link" href={sitePath('/data/manifest.json')} download><span>Source manifest <small>JSON</small></span><Download size={18} aria-hidden /></a>
         </div>
       </section>
       <section className="source-directory" aria-label="Source directory">

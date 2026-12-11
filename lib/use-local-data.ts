@@ -1,5 +1,6 @@
 'use client'
 
+import { sitePath } from './paths'
 import { useEffect, useState } from 'react'
 
 export function useLocalData<T>(url: string, enabled = true) {
@@ -9,7 +10,7 @@ export function useLocalData<T>(url: string, enabled = true) {
   useEffect(() => {
     if (!enabled) return
     const controller = new AbortController()
-    fetch(url, { signal: controller.signal })
+    fetch(sitePath(url), { signal: controller.signal })
       .then(response => {
         if (!response.ok) throw new Error(`HTTP ${response.status}`)
         return response.json() as Promise<T>

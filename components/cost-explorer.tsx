@@ -1,5 +1,6 @@
 'use client'
 
+import { sitePath } from '@/lib/paths'
 import { useState } from 'react'
 import { RotateCcw } from 'lucide-react'
 import { Choices, DownloadButton, RangeField } from '@/components/controls'
@@ -108,7 +109,7 @@ export function CostExplorer({ data, worldCapacity }: { data: CostData; worldCap
               rows={lcoe[0].points.map(([year], index) => [year, ...lcoe.map(line => number(line.points[index]?.[1], 2))])} />
           </ChartFrame>
         </div>
-        <a href="/data/solar-costs.csv" className="text-link" download>Download all cost series (CSV)</a>
+        <a href={sitePath('/data/solar-costs.csv')} className="text-link" download>Download all cost series (CSV)</a>
       </section>
       <section className="cost-section" aria-label="Historical learning curve">
         <ChartFrame title="The historical learning curve" unit="Constant 2025 USD/W · logarithmic axes" sources={['capacity', 'module']}

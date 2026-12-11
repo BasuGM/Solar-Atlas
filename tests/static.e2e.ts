@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test'
 import type { Page } from '@playwright/test'
+import { sitePath } from '../lib/paths'
 
 const paths = [
   { path: '/', title: 'More power.Less cost.' },
@@ -25,8 +26,13 @@ async function localOnly(page: Page) {
 }
 
 async function waitForContent(page: Page, path: string) {
-  const response = await page.goto(path)
+  const response = await page.goto(sitePath(path))
   expect(response?.status()).toBe(200)
+  if (path === '/') {
+    const hero = page.locator('.hero-media')
+    await expect(hero).toHaveAttribute('src', sitePath('/assets/solar-field.svg'))
+    await expect.poll(() => hero.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0)
+  }
   if (['/', '/cost/', '/growth/', '/studio/', '/india/'].includes(path)) {
     await expect(page.locator('canvas').first()).toBeVisible()
   }
@@ -154,7 +160,7 @@ test('data page delivers snapshots and provenance over the local export', async 
   const problems = await localOnly(page)
   await waitForContent(page, '/data/')
   await expect(page.getByRole('heading', { name: 'Source directory' })).toBeVisible()
-  const response = await request.get('/data/solar-growth.csv')
+  const response = await request.get(sitePath('/data/solar-growth.csv'))
   expect(response.status()).toBe(200)
   expect(await response.text()).toContain('capacity,2025,IND,India,GW,130.985')
   const event = page.waitForEvent('download')

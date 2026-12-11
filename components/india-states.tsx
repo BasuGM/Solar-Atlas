@@ -1,5 +1,6 @@
 'use client'
 
+import { sitePath } from '@/lib/paths'
 import { useId, useState } from 'react'
 import { Download } from 'lucide-react'
 import { Choices } from '@/components/controls'
@@ -25,7 +26,7 @@ export function IndiaStates({ snapshot }: { snapshot: IndiaStateData }) {
     <div className="chart-head">
       <div><p className="eyebrow"><i />{date} · MNRE</p><h2 id="state-title">Compare states and union territories</h2>
         <p>Location-based installed solar capacity as of {date}, including off-grid capacity.</p></div>
-      <a className="quiet-button" href="/data/india-state-solar.csv" download><Download size={15} aria-hidden />Download state CSV</a>
+      <a className="quiet-button" href={sitePath('/data/india-state-solar.csv')} download><Download size={15} aria-hidden />Download state CSV</a>
     </div>
     <Choices label="State solar category" value={category} onChange={setCategory} options={options} />
     <div className="india-states-grid">

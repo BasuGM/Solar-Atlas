@@ -1,3 +1,4 @@
+import { sitePath } from '@/lib/paths'
 import Image from 'next/image'
 import { ArrowDown, ArrowUpRight } from 'lucide-react'
 import Link from 'next/link'
@@ -17,7 +18,7 @@ export default function HomePage() {
   return (
     <>
       <section className="hero" aria-labelledby="hero-title">
-        <Image className="hero-media" src="/assets/solar-field.svg" alt="" fill priority sizes="100vw" />
+        <Image className="hero-media" src={sitePath('/assets/solar-field.svg')} alt="" fill priority sizes="100vw" />
         <div className="hero-shade" />
         <div className="hero-copy">
           <p className="eyebrow"><i />The rise of solar energy</p>

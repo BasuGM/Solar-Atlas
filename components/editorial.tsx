@@ -1,3 +1,4 @@
+import { sitePath } from '@/lib/paths'
 import Link from 'next/link'
 import { ArrowDownRight, ArrowUpRight } from 'lucide-react'
 import { sourceConfig } from '@/lib/sources'
@@ -9,7 +10,7 @@ export function Action({ href, children, tone = 'dark' }: {
   const Icon = href.startsWith('#') ? ArrowDownRight : ArrowUpRight
   const classes = `action action-${tone}`
   if (href.startsWith('#') || href.startsWith('/data/') && href.endsWith('.csv')) {
-    return <a className={classes} href={href}>{children}<Icon size={16} aria-hidden /></a>
+    return <a className={classes} href={href.startsWith('#') ? href : sitePath(href)}>{children}<Icon size={16} aria-hidden /></a>
   }
   return <Link className={classes} href={href} prefetch={false}>{children}<Icon size={16} aria-hidden /></Link>
 }

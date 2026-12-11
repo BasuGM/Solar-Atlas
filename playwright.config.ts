@@ -1,6 +1,8 @@
 import { defineConfig, devices } from '@playwright/test'
+import { sitePath } from './lib/paths'
 
-const baseURL = 'http://127.0.0.1:8080'
+const port = process.env.SOLARATLAS_PORT ?? '8080'
+const baseURL = `http://127.0.0.1:${port}`
 
 export default defineConfig({
   testDir: './tests',
@@ -15,7 +17,7 @@ export default defineConfig({
   ],
   webServer: {
     command: 'npm run serve',
-    url: baseURL,
+    url: baseURL + sitePath('/'),
     reuseExistingServer: true,
     timeout: 20_000,
   },
